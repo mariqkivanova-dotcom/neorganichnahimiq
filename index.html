@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Органична химия</title>
+
+<style>
+    /* АНИМИРАНИ МОЛЕКУЛИ */
+
+.molecule{
+    position:fixed;
+    z-index:-1;
+    opacity:0.35;
+    animation:float 12s infinite linear;
+}
+
+.atom{
+    width:30px;
+    height:30px;
+    background:#58ffd4;
+    border-radius:50%;
+    position:absolute;
+    box-shadow:0 0 20px #58ffd4;
+}
+
+.atom2{
+    left:100px;
+    top:40px;
+    background:#7051ff;
+    box-shadow:0 0 20px #7051ff;
+}
+
+.bond{
+    position:absolute;
+    width:100px;
+    height:4px;
+    background:white;
+    top:50px;
+    left:15px;
+    transform:rotate(20deg);
+}
+
+.mol1{
+    left:5%;
+    top:10%;
+}
+
+.mol2{
+    right:10%;
+    top:40%;
+    animation-duration:18s;
+}
+
+.mol3{
+    left:15%;
+    bottom:10%;
+    animation-duration:15s;
+}
+.mol4{
+    right:25%;
+    top:15%;
+    animation-duration:20s;
+}
+
+.mol5{
+    left:35%;
+    top:70%;
+    animation-duration:14s;
+}
+
+.mol6{
+    right:5%;
+    bottom:20%;
+    animation-duration:17s;
+}
+
+.mol7{
+    left:60%;
+    top:25%;
+    animation-duration:22s;
+}
+
+.mol8{
+    left:75%;
+    bottom:5%;
+    animation-duration:16s;
+}
+@keyframes float{
+    0%{
+        transform:translateY(0px) rotate(0deg);
+    }
+    50%{
+        transform:translateY(-40px) rotate(180deg);
+    }
+    100%{
+        transform:translateY(0px) rotate(360deg);
+    }
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+body{
+    color:rgb(70, 166, 255);
+    background-color:#ffffff;
+
+    background-image:
+    radial-gradient(circle at 25px 25px,
+    rgb(88, 255, 163) 2px,
+    transparent 2px),
+    radial-gradient(circle at 75px 75px,
+    rgb(112, 51, 255) 2px,
+    transparent 2px);
+
+    background-size:100px 100px;
+}
+
+
+/* NAV */
+
+nav{
+    background:#46a2ff;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 0 20px #5be6ff;
+}
+
+select{
+    width:360px;
+    padding:12px;
+    font-size:25px;
+    border:none;
+    border-radius:12px;
+    background:#ffffff;
+    color:rgb(3, 107, 211);
+    cursor:pointer;
+    box-shadow:0 0 15px #8daaff;
+}
+
+/* HEADER (⬅️ ЗАГЛАВИЕ В ЛЯВО) */
+
+header{
+    min-height:85vh;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;   /* ⬅️ ЛЯВО */
+    text-align:center;          /* ⬅️ ЛЯВО */
+
+    padding-left:0%;
+}
+
+header h1{
+    font-size:105px;
+    color:#00a9fd;
+    animation:glow 2s infinite alternate;
+}
+
+header p{
+    font-size:36px;
+    margin-top:20px;
+}
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 10px #3bffef4d;
+    }
+    to{
+        text-shadow:0 0 30px #3bffef62,
+                    0 0 60px #3bffef70;
+    }
+}
+
+/* СЕКЦИИ */
+
+section{
+   section{
+    padding:100px 12%;
+    max-width:1100px;
+    margin:0 auto;
+    text-align:center;
+}
+
+h2{
+    font-size:60px;
+    color:#5b9cff;
+    margin-bottom:35px;
+    text-shadow:0 0 15px #6bd5ff;
+}
+
+.card{
+    background:#00eeff2d;
+    border-left:8px solid #ffffff;
+    padding:45px;
+    margin:30px auto;
+    border-radius:20px;
+    font-size:26px;
+    line-height:1.9;
+    transition:0.4s;
+    text-align: center;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 30px #3ed2ff93;
+}
+
+/* 📸 ГАЛЕРИЯ (ОЩЕ ПО-ГОЛЕМИ СНИМКИ) */
+
+.gallery{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:60px;
+}
+
+.image-box{
+    width:420px;   /* ⬅️ ПО-ГОЛЯМО */
+    height:420px;  /* ⬅️ ПО-ГОЛЯМО */
+    border-radius:25px;
+    overflow:hidden;
+    border:4px solid #70ffff;
+    transition:0.5s;
+}
+
+.image-box.circle{
+    border-radius:50%;
+}
+
+.image-box img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.image-box:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 45px #75dfffb6;
+}
+
+/* 📌 ДЯСНА КАРТИНА */
+
+
+/* FOOTER */
+
+footer{
+    background:#43c3ff;
+    text-align:center;
+    padding:30px;
+    font-size:20px;
+    margin-top:50px;
+}
+
+/* MOBILE */
+
+@media (max-width: 900px){
+    header{
+        align-items:center;
+        text-align:center;
+        padding-left:0;
+    }
+
+    header h1{
+        font-size:70px;
+    }
+
+    #centerImage{
+        position:relative;
+        top:auto;
+        right:auto;
+        transform:none;
+        margin:40px auto;
+        width:320px;
+        height:320px;
+    }
+
+    .image-box{
+        width:320px;
+        height:320px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+
+<div class="molecule mol1">
+    <div class="atom"></div>
+    <div class="bond"></div>
+    <div class="atom atom2"></div>
+</div>
+
+<div class="molecule mol2">
+    <div class="atom"></div>
+    <div class="bond"></div>
+    <div class="atom atom2"></div>
+</div>
+
+<div class="molecule mol3">
+    <div class="atom"></div>
+    <div class="bond"></div>
+    <div class="atom atom2"></div>
+</div>
+<div class="molecule mol4">
+    <div class="atom"></div>
+    <div class="bond"></div>
+    <div class="atom atom2"></div>
+</div>
+
+<div class="molecule mol5">
+    <div class="atom"></div>
+    <div class="bond"></div>
+    <div class="atom atom2"></div>
+</div>
+
+<div class="molecule mol6">
+    <div class="atom"></div>
+    <div class="bond"></div>
+    <div class="atom atom2"></div>
+</div>
+
+<div class="molecule mol7">
+    <div class="atom"></div>
+    <div class="bond"></div>
+    <div class="atom atom2"></div>
+</div>
+
+<div class="molecule mol8">
+    <div class="atom"></div>
+    <div class="bond"></div>
+    <div class="atom atom2"></div>
+</div>
+
+<nav>
+<select onchange="location=this.value;">
+    <option value="#">Теми</option>
+    <option value="#intro">Въведение</option>
+    <option value="#hydrocarbons">Какво представляват неорганичните съединения? Основни класове неорганични съединения</option>
+    <option value="#groups">Значение и приложение</option>
+    <option value="#gallery">Галерия</option>
+</select>
+</nav>
+
+<header>
+    <h1>НЕОРГАНИЧНА ХИМИЯ</h1>
+    <p>Науката за неорганичните съединения </p>
+</header>
+
+
+</div>
+
+<section id="intro">
+    <h2>Въведение</h2>
+    <div class="card">
+Неорганичната химия е дял от химията, който се занимава с изследването на свойствата и поведението 
+на неорганичните съединения – техният строеж и способността им да реагират с други вещества. 
+Това включва всички вещества, с изключение на изградените от въглеродни вериги (прави и затворени), 
+които са обект на изучаване от отделен дял на химията, наречена органична химия. 
+    </div>
+</section>
+
+<section id="hydrocarbons">
+    <h2>Какво представляват неорганичните съединения? Основни класове неорганични съединения</h2>
+
+    <div class="card">
+        Неорганичните съединения са химични вещества, изградени от атоми на различни химични елементи. 
+        Те съставляват голяма част от веществата в природата и имат важно значение за живота и промишлеността. 
+        Неорганичните съединения участват в множество химични процеси и се използват в производството на лекарства, 
+        торове, строителни материали и други продукти.
+                Основни класове неорганични съединения-
+        Неорганичните съединения се разделят на четири основни класа:
+    </div>
+
+    <div class="card"><b>Оксиди:</b> Оксидите са съединения на кислорода с друг химичен елемент. Те могат да бъдат метални и неметални. Примери са калциев оксид (CaO) и въглероден диоксид (CO₂).</div>
+    <div class="card"><b>Киселини:</b> Киселините са сложни вещества, които съдържат водород и киселинен остатък. Те променят цвета на индикаторите и реагират с метали, основи и соли. Пример е солната киселина (HCl).</div>
+    <div class="card"><b>Основи:</b> Основите са съединения на металите с хидроксидната група (OH⁻). Те имат алкални свойства и взаимодействат с киселини. Пример е натриевият хидроксид (NaOH).</div>
+    <div class="card"><b>Соли:</b>Солите са съединения, образувани при взаимодействие между киселини и основи. Те са широко разпространени в природата и намират приложение в ежедневието. Пример е натриевият хлорид (NaCl), известен като готварска сол.</div>
+</section>
+
+<section id="groups">
+    <h2>Значение и приложение</h2>
+
+    <div class="card">
+        Неорганичната химия има голямо значение за развитието на съвременното общество. Неорганичните вещества се използват в производството на строителни материали, торове, лекарства, батерии и много други продукти. Благодарение на изследванията в областта на неорганичната химия се създават нови технологии и материали, които подобряват качеството на живота и подпомагат развитието на науката и индустрията.
+    </div>
+
+    
+
+</section>
+
+<section id="gallery">
+    
+
+    <div class="gallery">
+
+        <div class="image-box">
+            <img src="organichna-himiq.png">
+        </div>
+
+        <div class="image-box circle">
+            <img src="hydrocarbon-17522238441154-1952.jpg">
+        </div>
+
+        <div class="image-box">
+            <img src="e62zh6fq7rfa1yj0h155.jpg">
+        </div>
+
+    </div>
+</section>
+
+<footer>
+© 2025 Мария Иванова 10в
+</footer>
+
+<script>
+
+const img = document.getElementById("dynamicImg");
+
+function changeImage(src){
+    img.style.opacity = 0;
+
+    setTimeout(() => {
+        img.src = src;
+        img.style.opacity = 1;
+    }, 300);
+}
+
+window.addEventListener("scroll", () => {
+
+    const hydro = document.getElementById("hydrocarbons");
+    const groups = document.getElementById("groups");
+    const gallery = document.getElementById("gallery");
+
+    const scrollPos = window.scrollY + window.innerHeight / 2;
+
+    if(scrollPos < hydro.offsetTop){
+        changeImage("intro.jpg");
+    }
+    else if(scrollPos < groups.offsetTop){
+        changeImage("hydrocarbons.jpg");
+    }
+    else if(scrollPos < gallery.offsetTop){
+        changeImage("groups.jpg");
+    }
+    else{
+        changeImage("gallery.jpg");
+    }
+});
+
+
+</script>
+</body>
+</html>
